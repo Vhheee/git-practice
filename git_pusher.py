@@ -5,7 +5,7 @@ from tkinter import messagebox
 import webbrowser
 
 PROJECT_FOLDER = Path(__file__).parent
-GITHUB_URL = "https://github.com"
+GITHUB_URL = "https://github.com/Vhheee/git-practice"
 
 
 def push_to_github():
