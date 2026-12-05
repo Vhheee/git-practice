@@ -1,2 +1,4 @@
 Hello Git! 
+Edited directly on GitHub!
+
 Testing a new branch! 
