@@ -2,4 +2,3 @@ Hello Git!
 Edited directly on GitHub!
 
 Testing a new branch! 
-Bad line that should not be here 
