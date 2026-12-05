@@ -5,11 +5,11 @@ from tkinter import messagebox
 import webbrowser
 
 PROJECT_FOLDER = Path(__file__).parent
-GITHUB_URL = "https://github.com/Vhheee/git-practice"
+GITHUB_URL = "https://github.com"
+LIVE_SITE_URL = "https://github.io"
 
 
 def push_to_github():
-  # Get the message from the text box, or use a default if empty
   message = msg_entry.get().strip()
   if not message:
     message = "Quick update from Python app"
@@ -32,7 +32,7 @@ def push_to_github():
 
     if result.returncode == 0:
       status_label.config(text="✔ Pushed online!", fg="#1a7f37")
-      msg_entry.delete(0, tk.END)  # Clear the text box after pushing
+      msg_entry.delete(0, tk.END)
     else:
       status_label.config(text="⚠ Check Git message", fg="#cf222e")
       messagebox.showerror("Git Message", result.stderr)
@@ -46,16 +46,19 @@ def open_github():
   webbrowser.open(GITHUB_URL)
 
 
+def open_live_site():
+  webbrowser.open(LIVE_SITE_URL)
+
+
 # Build the window
 window = tk.Tk()
 window.title("Git Project Manager")
-window.geometry("340x230")
+window.geometry("340x275")
 
 tk.Label(
     window, text="What did you change? (Commit message):", pady=8
 ).pack()
 
-# Text box for custom message
 msg_entry = tk.Entry(window, width=40, font=("Segoe UI", 10))
 msg_entry.pack(pady=4)
 
@@ -67,11 +70,11 @@ tk.Button(
     bg="#2ea44f",
     fg="white",
     font=("Segoe UI", 10, "bold"),
-    width=20,
+    width=22,
     pady=6,
 ).pack(pady=10)
 
-# Open in browser button
+# Open GitHub Repo button
 tk.Button(
     window,
     text="Open on GitHub",
@@ -79,13 +82,23 @@ tk.Button(
     bg="#f6f8fa",
     fg="#24292f",
     font=("Segoe UI", 9),
-    width=20,
+    width=22,
     pady=4,
-).pack()
+).pack(pady=3)
 
-# Live status text at the bottom
+# Open Live Website button
+tk.Button(
+    window,
+    text="View Live Site",
+    command=open_live_site,
+    bg="#0969da",
+    fg="white",
+    font=("Segoe UI", 9, "bold"),
+    width=22,
+    pady=4,
+).pack(pady=3)
+
 status_label = tk.Label(window, text="Ready", fg="gray", pady=10)
 status_label.pack()
 
 window.mainloop()
- 
